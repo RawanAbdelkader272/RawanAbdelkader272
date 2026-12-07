@@ -17,7 +17,7 @@ GRAY, DIM, LIGHT = "#8b949e", "#4a505b", "#e6edf3"
 ORANGE, RED = "#e1800f", "#c64041"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
 
-STATIONS = ["DSP", "Comms", "Control", "AI", "Embedded"]
+STATIONS = ["DSP", "Comms", "Control", "ML", "Embedded"]
 XS = [95, 255, 415, 575, 735]          # station centres
 RAIL_Y = 118                           # the duck walks on this line
 ST_Y, ST_H, ST_W = 126, 60, 132        # stations
@@ -178,13 +178,13 @@ ICONS = {
     "DSP": "M -18 0 C -13 -12 -8 -12 -3 0 S 7 12 12 0 S 20 -10 22 -4",
     "Comms": "M 0 10 L 0 -6 M -5 10 L 5 10 M -7 -9 Q 0 -16 7 -9 M -12 -12 Q 0 -24 12 -12",
     "Control": "M -20 8 L -10 8 C -6 -14 -2 -10 2 -6 S 10 -2 20 -4 M -20 -4 L 20 -4",
-    "AI": ("M -16 -8 L 0 -10 M -16 -8 L 0 0 M -16 -8 L 0 10 M -16 8 L 0 -10 M -16 8 L 0 0 "
+    "ML": ("M -16 -8 L 0 -10 M -16 -8 L 0 0 M -16 -8 L 0 10 M -16 8 L 0 -10 M -16 8 L 0 0 "
            "M -16 8 L 0 10 M 0 -10 L 16 0 M 0 0 L 16 0 M 0 10 L 16 0"),
     "Embedded": ("M -10 -10 h 20 v 20 h -20 z M -5 -10 v -5 M 0 -10 v -5 M 5 -10 v -5 M -5 10 v 5 "
                  "M 0 10 v 5 M 5 10 v 5 M -10 -5 h -5 M -10 0 h -5 M -10 5 h -5 M 10 -5 h 5 "
                  "M 10 0 h 5 M 10 5 h 5"),
 }
-DOTS = {"AI": [(-16, -8), (-16, 8), (0, -10), (0, 0), (0, 10), (16, 0)]}
+DOTS = {"ML": [(-16, -8), (-16, 8), (0, -10), (0, 0), (0, 10), (16, 0)]}
 
 
 def station(i):
@@ -293,7 +293,7 @@ def bus_and_clock():
 
 def scene():
     title = ("Animated scene. A grumpy black duck in orange glasses walks across five stations, DSP, "
-             "Comms, Control, AI and Embedded. It stops at each one to take notes and pins a red flag on it. "
+             "Comms, Control, ML and Embedded. It stops at each one to take notes and pins a red flag on it. "
              "Under each station a hardware block lights up its SystemVerilog, FPGA and UVM tiles, "
              "with data packets moving between the stations and the hardware.")
     defs = f"""<defs>

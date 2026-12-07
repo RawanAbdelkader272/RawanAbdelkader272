@@ -131,35 +131,31 @@ def domains():
 
 # ---------------------------------------------------------------- duck-log.svg
 def duck_log(duck_jpg):
-    W, H = 830, 150
-    msgs = ["0 mismatches? Run another seed.",
-            "99.96% coverage is not 100%.",
-            "Timing met. With how much slack?",
-            "Fix RTL."]
+    W, H = 830, 120
+    msgs = ["Run it again.", "Not yet.", "Fix RTL."]
     tc, hold, te, gap = 0.055, 2.2, 0.018, 0.45
     sched, total = schedule(msgs, tc, hold, te, gap)
     size = 20
     cw = 0.6 * size
     tag = "[DUCK]"
     x_tag, x_msg = 150, 150 + (len(tag) + 1) * cw
-    defs, typed = typed_group("m", sched, total, x_msg, 98, size, LIGHT, tc, te)
+    defs, typed = typed_group("m", sched, total, x_msg, 67, size, LIGHT, tc, te)
     img = base64.b64encode(open(duck_jpg, "rb").read()).decode()
-    dh = 132
+    dh = 102
     dw = dh * 240 / 402
     defs.append('<radialGradient id="fade" cx="50%" cy="48%" r="62%">'
                 '<stop offset="0.62" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>'
                 f'<mask id="dm"><rect x="40" y="9" width="{fmt(dw)}" height="{dh}" fill="url(#fade)"/></mask>')
     body = [f'<image x="40" y="9" width="{fmt(dw)}" height="{dh}" mask="url(#dm)" '
             f'href="data:image/jpeg;base64,{img}"/>',
-            f'<text x="{x_tag}" y="58" font-size="15" fill="{GRAY}">duck@desk:~$ review --strict</text>',
             f'<g font-size="{size}">',
-            f'<text x="{x_tag}" y="98" fill="{ORANGE}" font-weight="600" '
+            f'<text x="{x_tag}" y="67" fill="{ORANGE}" font-weight="600" '
             f'textLength="{fmt(len(tag) * cw)}" lengthAdjust="spacingAndGlyphs">{tag}</text>']
     body += typed
-    body.append(cursor("m", sched, total, x_msg, 98, size, tc, te, ORANGE))
+    body.append(cursor("m", sched, total, x_msg, 67, size, tc, te, ORANGE))
     body.append("</g>")
-    title = ("The grumpy black duck in orange glasses, with its review comments typing out one by one: "
-             + " / ".join(msgs))
+    title = ("The grumpy black duck in orange glasses, with its review comments typing out one by one. "
+             + " ".join(msgs))
     open(f"{OUT}/duck-log.svg", "w").write(card(W, H, defs, body, title))
     return total
 
