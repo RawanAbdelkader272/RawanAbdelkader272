@@ -6,7 +6,7 @@ Hi, I'm Rawan, a final-year Electronics and Communications Engineering student a
 
 I turn algorithms into digital hardware. The RTL has to meet timing, keep up with its data rate, and be verified before anyone depends on it. I work mainly in SystemVerilog, with UVM for verification.
 
-The duck in the banner is my design reviewer. It is hard to please, and it rarely signs off on the first try.
+This duck is my design reviewer. It is hard to please, and it rarely signs off on the first try.
 
 <img src="assets/duck-scene.svg" width="100%" alt="Animated scene. The grumpy duck walks across five stations, DSP, Comms, Control, ML and Embedded, takes notes at each one and pins a red flag on it. Under each station a hardware block lights up its SystemVerilog, FPGA and UVM tiles while data packets move between the stations and the hardware.">
 
