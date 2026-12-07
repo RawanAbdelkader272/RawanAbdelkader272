@@ -17,7 +17,7 @@ The answers change from one domain to another:
 
 The list does not stop there. Image and video processing, robotics, cryptography and scientific computing reach the same point: an algorithm that works in software now has to meet a rate, a latency or a power limit in hardware. I'm interested in all of these, and I'm happy to learn a new domain when a hardware problem leads there.
 
-<img src="assets/duck-scene.svg" width="100%" alt="Animated scene: the grumpy duck walks across five stations (DSP, Comms, Control, AI, Embedded) and stops at each one to take notes: word growth?, line rate?, worst-case latency?, DSP utilization?, power budget?. Under each station a hardware block lights up its SystemVerilog, FPGA and UVM tiles while data packets move between the stations and the hardware.">
+<img src="assets/duck-scene.svg" width="100%" alt="Animated scene. The grumpy duck walks across five stations, DSP, Comms, Control, AI and Embedded, takes notes at each one and pins a red flag on it. Under each station a hardware block lights up its SystemVerilog, FPGA and UVM tiles while data packets move between the stations and the hardware.">
 
 Building the design is half of the work. The other half is showing that it is correct. For that I write UVM testbenches with reference models, scoreboards, assertions and functional coverage, and I aim to close coverage rather than stop at "no errors". I'm also exploring how language models can help with parts of this work, such as turning a specification into assertions.
 

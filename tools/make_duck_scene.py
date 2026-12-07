@@ -11,27 +11,20 @@ import sys
 from html import escape
 
 OUT = sys.argv[1]
-W, H = 830, 334
+W, H = 830, 318
 BG, BORDER = "#111318", "#262b36"
 GRAY, DIM, LIGHT = "#8b949e", "#4a505b", "#e6edf3"
 ORANGE, RED = "#e1800f", "#c64041"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
 
-# name, note the duck writes, hardware block label
-STATIONS = [
-    ("DSP",      "word growth?",        "fixed-point MAC"),
-    ("Comms",    "line rate?",          "stream + framing"),
-    ("Control",  "worst-case latency?", "solver pipeline"),
-    ("AI",       "DSP utilization?",    "systolic array"),
-    ("Embedded", "power budget?",       "SoC + AXI regs"),
-]
+STATIONS = ["DSP", "Comms", "Control", "AI", "Embedded"]
 XS = [95, 255, 415, 575, 735]          # station centres
 RAIL_Y = 118                           # the duck walks on this line
 ST_Y, ST_H, ST_W = 126, 60, 132        # stations
-BAND_Y, BAND_B = 232, 326              # hardware band
+BAND_Y, BAND_B = 232, 310              # hardware band
 BUS_Y = 243
-BLK_Y, BLK_H = 252, 46                 # hardware blocks
-CLK_Y = 316                            # clock trace baseline
+BLK_Y, BLK_H = 252, 30                 # hardware blocks
+CLK_Y = 300                            # clock trace baseline
 
 SPEED, STOP, X_IN, X_OUT = 125.0, 2.4, -60.0, 900.0
 EPS = 0.0005
@@ -195,7 +188,7 @@ DOTS = {"AI": [(-16, -8), (-16, 8), (0, -10), (0, 0), (0, 10), (16, 0)]}
 
 
 def station(i):
-    name, note, hw = STATIONS[i]
+    name = STATIONS[i]
     x = XS[i]
     _, a, b, *_ = STOPS[i]
     lit = anim("animate", "opacity", window(a - 0.1, b + 0.1))
@@ -205,21 +198,12 @@ def station(i):
             f'stroke-linejoin="round"><path d="{ICONS[name]}"/></g>')
     dots_g = f'<g stroke="none">{dots}</g>' if dots else ""
     left = x - ST_W / 2
-    # the note the duck writes: pops up above its head and floats a little
-    nw = 22 + len(note) * 7.6
-    right = i < len(STATIONS) - 1
-    bx = x + 36 if right else x - 36 - nw
-    ny = 34
-    tail = (f'M {fmt(bx)} {ny + 8} L {fmt(bx - 7)} {ny + 13} L {fmt(bx)} {ny + 15}' if right else
-            f'M {fmt(bx + nw)} {ny + 8} L {fmt(bx + nw + 7)} {ny + 13} L {fmt(bx + nw)} {ny + 15}')
-    note_g = (f'<g opacity="0">{anim("animate", "opacity", window(a + 0.35, b + 0.05, 0.2))}'
-              f'<g>{anim("animateTransform", "translate", [(a + 0.15, "0 5"), (a + 0.55, "0 0"), (b, "0 -2")])}'
-              f'<path d="{tail}" fill="#1a1d23" stroke="{ORANGE}" stroke-width="1.2" stroke-linejoin="round"/>'
-              f'<rect x="{fmt(bx)}" y="{ny}" width="{fmt(nw)}" height="22" rx="5" fill="#1a1d23" '
-              f'stroke="{ORANGE}" stroke-width="1.2"/>'
-              f'<path d="M {fmt(bx + 0.6) if right else fmt(bx + nw - 0.6)} {ny + 8.6} v 5.8" stroke="#1a1d23" stroke-width="1.6"/>'
-              f'<text x="{fmt(bx + 9)}" y="{ny + 15.5}" font-size="13" fill="{RED}" font-weight="700">!</text>'
-              f'<text x="{fmt(bx + 19)}" y="{ny + 15.5}" font-size="13" fill="{LIGHT}">{escape(note)}</text>'
+    # when the duck finishes here it pins a red flag; the flags stay until the loop restarts
+    fx, fy = left + ST_W - 16, ST_Y + 9
+    flag_g = (f'<g opacity="0">{anim("animate", "opacity", [(b - 0.55, "0"), (b - 0.35, "1"), (TOTAL - 0.35, "1"), (TOTAL - 0.05, "0")])}'
+              f'<g>{anim("animateTransform", "translate", [(b - 0.55, "0 4"), (b - 0.3, "0 0")])}'
+              f'<line x1="{fmt(fx)}" y1="{fy}" x2="{fmt(fx)}" y2="{fy + 17}" stroke="{GRAY}" stroke-width="1.4" stroke-linecap="round"/>'
+              f'<path d="M {fmt(fx)} {fy} L {fmt(fx + 10)} {fy + 3.5} L {fmt(fx)} {fy + 7} Z" fill="{RED}"/>'
               f'</g></g>')
     return f"""
 <g>
@@ -232,12 +216,11 @@ def station(i):
   <g stroke="{ORANGE}" fill="{ORANGE}">{icon}{dots_g}</g>
   <text x="{x}" y="{ST_Y + 50}" font-size="13" fill="{LIGHT}" text-anchor="middle" font-weight="600">{name}</text>
  </g>
-</g>{note_g}"""
+</g>{flag_g}"""
 
 
 # ---------------------------------------------------------------- hardware layer
 def hw_block(i):
-    _, _, hw = STATIONS[i]
     x = XS[i]
     _, a, b, *_ = STOPS[i]
     left = x - ST_W / 2
@@ -247,7 +230,6 @@ def hw_block(i):
         lit = anim("animate", "opacity", window(a + 0.25 + k * 0.45, b + 0.15, 0.18))
         tiles.append(
             f'<rect x="{fmt(tx)}" y="{BLK_Y + 7}" width="36" height="16" rx="3" fill="#1b2029" stroke="#2f3541"/>'
-            f'<text x="{fmt(tx + 18)}" y="{BLK_Y + 19}" font-size="10" fill="{DIM}" text-anchor="middle">{lab}</text>'
             f'<g opacity="0">{lit}<rect x="{fmt(tx)}" y="{BLK_Y + 7}" width="36" height="16" rx="3" '
             f'fill="{ORANGE}" fill-opacity=".9" filter="url(#glow)"/>'
             f'<text x="{fmt(tx + 18)}" y="{BLK_Y + 19}" font-size="10" fill="#111318" text-anchor="middle" '
@@ -259,7 +241,6 @@ def hw_block(i):
  <g opacity="0">{lit}<rect x="{fmt(left)}" y="{BLK_Y}" width="{ST_W}" height="{BLK_H}" rx="7" fill="none"
     stroke="{ORANGE}" stroke-width="1.4" filter="url(#glow)"/></g>
  {''.join(tiles)}
- <text x="{x}" y="{BLK_Y + 38}" font-size="10.5" fill="{GRAY}" text-anchor="middle">{escape(hw)}</text>
 </g>"""
 
 
@@ -304,7 +285,6 @@ def bus_and_clock():
     for k in range(-1, W // P + 3):
         x = k * P
         path += f" L {x} {CLK_Y} L {x} {CLK_Y - 8} L {x + P / 2} {CLK_Y - 8} L {x + P / 2} {CLK_Y}"
-    out.append(f'<text x="24" y="{CLK_Y - 1}" font-size="10" fill="{DIM}">clk</text>')
     out.append(f'<g clip-path="url(#clkclip)"><path d="{path}" fill="none" stroke="{GRAY}" stroke-opacity=".55" '
                f'stroke-width="1.3"><animateTransform attributeName="transform" type="translate" '
                f'from="0 0" to="{-P} 0" dur="0.9s" repeatCount="indefinite"/></path></g>')
@@ -312,10 +292,9 @@ def bus_and_clock():
 
 
 def scene():
-    title = ("Animated scene: a grumpy black duck in orange glasses walks across five stations, DSP, "
-             "Comms, Control, AI and Embedded, and stops at each one to take notes. Its notes: "
-             + "; ".join(f"{n}: {q}" for n, q, _ in STATIONS)
-             + ". Under each station a hardware block (SystemVerilog, FPGA, UVM) lights up, "
+    title = ("Animated scene. A grumpy black duck in orange glasses walks across five stations, DSP, "
+             "Comms, Control, AI and Embedded. It stops at each one to take notes and pins a red flag on it. "
+             "Under each station a hardware block lights up its SystemVerilog, FPGA and UVM tiles, "
              "with data packets moving between the stations and the hardware.")
     defs = f"""<defs>
  <radialGradient id="duckBody" cx="35%" cy="30%" r="75%">
@@ -326,7 +305,7 @@ def scene():
  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
   <feGaussianBlur stdDeviation="2.2" result="b"/>
   <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <clipPath id="clkclip"><rect x="50" y="{CLK_Y - 12}" width="{W - 74}" height="16"/></clipPath>
+ <clipPath id="clkclip"><rect x="24" y="{CLK_Y - 12}" width="{W - 48}" height="16"/></clipPath>
  <clipPath id="card"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="12"/></clipPath>
 </defs>"""
     rail = (f'<line x1="22" y1="{RAIL_Y + 1}" x2="{W - 22}" y2="{RAIL_Y + 1}" stroke="#2a2f3a" '
