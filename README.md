@@ -12,7 +12,9 @@ This duck is my design reviewer. It is hard to please, and it rarely signs off o
 
 In signal processing, the hardware has to take a new sample every clock. I choose the number formats, track how the word length grows, and decide where to round and saturate. In communications, data arrives at line rate with a fixed latency budget, so the datapath has to stream without waiting. For a controller, a late answer is a wrong answer, so the worst-case latency matters more than the average. In an SoC, custom logic also shares one bus, one register map and one power budget with a CPU.
 
-Each domain sets different numbers. My job is to build an accelerator that meets them, and I'm happy to learn a new domain when a hardware problem leads there.
+My main track is hardware acceleration. It covers all of these domains, and I'm happy to learn a new one when a hardware problem leads there. I take an algorithm that runs too slowly or uses too much power on a processor and build hardware that does the same work faster and with less energy.
+
+Most of the speedup comes from finding the part that limits performance and giving it a parallel, pipelined datapath. Keeping that datapath busy depends on the memory side, so I plan the on-chip buffers and the DMA transfers as carefully as the compute. The accelerator also needs a clean register interface so software on the CPU can drive it. I verify every design against a reference model and compare its throughput, latency and energy with a CPU or GPU baseline.
 
 Much of my work is on hardware accelerators for ML models. I also use ML in my own flow, mainly LLM-based tools that speed up design and verification.
 
