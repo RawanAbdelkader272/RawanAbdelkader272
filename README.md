@@ -1,6 +1,6 @@
-<img src="assets/banner.jpg" width="100%" alt="Banner with an accelerator floorplan and timing waveforms, and a grumpy black duck in orange glasses reading a UVM log that ends in UVM_FATAL [DUCK] Fix RTL.">
+<h1 align="center">Rawan Mansour Abdelrahman Abdelkader</h1>
 
-# Rawan Mansour Abdelrahman Abdelkader
+<img src="assets/banner.jpg" width="100%" alt="Banner with an accelerator floorplan and timing waveforms, and a grumpy black duck in orange glasses reading a UVM log that ends in UVM_FATAL [DUCK] Fix RTL.">
 
 Hi, I'm Rawan, a final-year Electronics and Communications Engineering student at E-JUST (Egypt-Japan University of Science and Technology).
 
