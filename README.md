@@ -10,11 +10,7 @@ This duck is my design reviewer. It is hard to please, and it rarely signs off o
 
 <img src="assets/duck-scene.svg" width="100%" alt="Animated scene. The grumpy duck walks across five stations, DSP, Comms, Control, ML and Embedded, takes notes at each one and pins a red flag on it. Under each station a hardware block lights up its SystemVerilog, FPGA and UVM tiles while data packets move between the stations and the hardware.">
 
-The stations look different, but each one asks the hardware the same questions.
-
-Take latency. A filter needs a new output every clock, a receiver has to keep up with the line rate, a controller has to answer before the next control step, and a neural network has to finish before the next frame arrives.
-
-Precision works the same way. A filter adds up many products and needs guard bits so the sum never overflows, while a neural network can often run on eight-bit integers.
+In signal processing, the hardware has to take a new sample every clock. I choose the number formats, track how the word length grows, and decide where to round and saturate. In communications, data arrives at line rate with a fixed latency budget, so the datapath has to stream without waiting. For a controller, a late answer is a wrong answer, so the worst-case latency matters more than the average. In embedded systems, custom logic also shares one bus, one register map and one power budget with a CPU.
 
 Each domain sets different numbers. My job is to build a datapath that meets them, and I'm happy to learn a new domain when a hardware problem leads there.
 
