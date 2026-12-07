@@ -10,7 +10,7 @@ This duck is my design reviewer. It is hard to please, and it rarely signs off o
 
 <img src="assets/duck-scene.svg" width="100%" alt="Animated scene. The grumpy duck walks across five stations, DSP, Comms, Control, ML and SoC, takes notes at each one and pins a red flag on it. Under each station a hardware block lights up three parts that domain needs, such as MAC, FIR and FFT for DSP or PE, SRAM and DMA for ML, while data packets move between the stations and the hardware.">
 
-In the scene above, the duck visits differnt domains each on asks something different of the hardware.
+In the scene above, the duck visits different domains, and each one asks something different of the hardware.
 
 In signal processing, the hardware has to take a new sample every clock. I choose the number formats, track how the word length grows, and decide where to round and saturate. In communications, data arrives at line rate with a fixed latency budget, so the datapath has to stream without waiting. For a controller, a late answer is a wrong answer, so the worst-case latency matters more than the average. In an SoC, custom logic also shares one bus, one register map and one power budget with a CPU.
 
@@ -23,6 +23,8 @@ Much of my work is on hardware accelerators for ML models. I also use ML in my o
 Every design still has to get past the duck.
 
 <img src="assets/duck-log.svg" width="100%" alt="The grumpy duck holds up a hand while it reviews my work, and its comments type out one by one. Run it again. Not yet. Fix RTL.">
+
+Outside my own projects, I share what I learn. I contribute to [ChipRun](https://github.com/abdelrahmanmohamedr/Digital-Design-Tutorial), a slide series on digital IC design with code for each topic, from Verilog basics to timing, power and CDC. I enjoy helping people learn hardware.
 
 I graduate in January 2027. If you work on digital hardware in any field, I'd be glad to connect.
 
