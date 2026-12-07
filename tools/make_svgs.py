@@ -159,6 +159,76 @@ def duck_log(duck_png):
     return total
 
 
+# ---------------------------------------------------------------- duck-meet.svg
+def png_size(path):
+    data = open(path, "rb").read()
+    return struct.unpack(">II", data[16:24])        # PNG IHDR width, height
+
+
+def png_image(path, x, y_bottom):
+    """<image> for a 2x PNG cutout (transparent background), drawn at half its pixel size."""
+    data = open(path, "rb").read()
+    w, h = (v / 2 for v in png_size(path))
+    return (f'<image x="{fmt(x)}" y="{fmt(y_bottom - h)}" width="{fmt(w)}" height="{fmt(h)}" '
+            f'href="data:image/png;base64,{base64.b64encode(data).decode()}"/>'), w, h
+
+
+def duck_meet(listener_png, explainer_png):
+    """My duck (standing, arms crossed) explains concepts to your duck (sitting, hand on cheek)."""
+    W, H, FLOOR, M = 830, 190, 160, 40
+    concepts = ["CDC.", "STA.", "metastability.", "FIFO depth."]
+    tc, hold, te, gap = 0.08, 2.6, 0.02, 0.7
+    sched, total = schedule(concepts, tc, hold, te, gap)
+    size, pad = 18, 18
+    cw = 0.6 * size
+    prefix = "Let me explain"
+
+    you, yw, yh = png_image(listener_png, M, FLOOR)
+    me_x = W - M - png_size(explainer_png)[0] / 2
+    me, mw, mh = png_image(explainer_png, me_x, FLOOR)
+
+    # my duck's speech bubble, tail pointing at it
+    bx1 = me_x - 14
+    bw = (len(prefix) + 1 + max(len(c) for c in concepts) + 1) * cw + 2 * pad
+    bx0, by0, bh = bx1 - bw, 56, 48
+    ty = by0 + 30
+    x_msg = bx0 + pad + (len(prefix) + 1) * cw
+    defs, typed = typed_group("c", sched, total, x_msg, ty, size, ORANGE, tc, te)
+    bubble = (f'<path d="M {fmt(bx1 - 1)} {by0 + 16} L {fmt(bx1 + 14)} {by0 + 23} L {fmt(bx1 - 1)} {by0 + 32} Z" '
+              f'fill="#1b2029" stroke="#2f3541"/>'
+              f'<rect x="{fmt(bx0)}" y="{by0}" width="{fmt(bw)}" height="{bh}" rx="12" fill="#1b2029" stroke="#2f3541"/>'
+              f'<rect x="{fmt(bx1 - 2)}" y="{by0 + 17}" width="2" height="14" fill="#1b2029"/>')
+
+    # your duck's reaction: "?" while it listens, "!" once the concept is typed
+    rx0, ry0, rw, rh = M + yw + 2, FLOOR - yh - 6, 40, 36
+    q_ev, e_ev = [], []
+    for it in sched:
+        q_ev += [(max(it["start"] - 0.35, 0.0), "1"), (it["typed"] + 0.45, "0")]
+        e_ev += [(it["typed"] + 0.45, "1"), (it["end"] + 0.05, "0")]
+    react = (f'<path d="M {fmt(rx0 + 8)} {fmt(ry0 + rh - 1)} L {fmt(rx0 - 7)} {fmt(ry0 + rh + 12)} '
+             f'L {fmt(rx0 + 22)} {fmt(ry0 + rh - 1)} Z" fill="#1b2029" stroke="#2f3541"/>'
+             f'<rect x="{fmt(rx0)}" y="{fmt(ry0)}" width="{rw}" height="{rh}" rx="10" fill="#1b2029" stroke="#2f3541"/>'
+             f'<rect x="{fmt(rx0 + 7)}" y="{fmt(ry0 + rh - 2)}" width="16" height="3" fill="#1b2029"/>'
+             f'<g font-size="22" font-weight="700" fill="{ORANGE}" text-anchor="middle">'
+             f'<text x="{fmt(rx0 + rw / 2)}" y="{fmt(ry0 + 26)}" opacity="0">?{smil("opacity", q_ev, total, "0")}</text>'
+             f'<text x="{fmt(rx0 + rw / 2)}" y="{fmt(ry0 + 26)}" opacity="1">!{smil("opacity", e_ev, total, "0")}</text></g>')
+
+    body = [you, me, bubble, react,
+            f'<g font-size="13" fill="{GRAY}" text-anchor="middle">'
+            f'<text x="{fmt(M + yw / 2)}" y="{FLOOR + 22}">your duck</text>'
+            f'<text x="{fmt(me_x + mw / 2)}" y="{FLOOR + 22}">my duck</text></g>',
+            f'<g font-size="{size}">'
+            f'<text x="{fmt(bx0 + pad)}" y="{ty}" fill="{LIGHT}" textLength="{fmt(len(prefix) * cw)}" '
+            f'lengthAdjust="spacingAndGlyphs">{prefix}</text>'
+            f'<g font-weight="600">{"".join(typed)}</g>'
+            f'{cursor("c", sched, total, x_msg, ty, size, tc, te, ORANGE)}</g>']
+    title = ("My grumpy duck, standing with its arms crossed, explains concepts to your duck, which sits with a hand "
+             "on its cheek. Its speech bubble types Let me explain CDC, then STA, metastability and FIFO depth, "
+             "and your duck's question mark turns into an exclamation mark each time.")
+    open(f"{OUT}/duck-meet.svg", "w").write(card(W, H, defs, body, title))
+    return total
+
+
 # ---------------------------------------------------------------- wave.svg
 def wave():
     W, H, P, hi, lo = 830, 30, 36, 8, 22
@@ -183,5 +253,6 @@ def wave():
 if __name__ == "__main__":
     t1 = domains()
     t2 = duck_log(f"{OUT}/duck-reviewer.png")
+    t3 = duck_meet(f"{OUT}/duck-listener.png", f"{OUT}/duck-explainer.png")
     wave()
-    print(f"domains cycle {t1:.1f}s, duck-log cycle {t2:.1f}s")
+    print(f"domains cycle {t1:.1f}s, duck-log cycle {t2:.1f}s, duck-meet cycle {t3:.1f}s")
