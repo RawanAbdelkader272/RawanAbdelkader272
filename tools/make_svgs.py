@@ -8,6 +8,7 @@ static (non-animated) state shows the first item in full.
 usage (from the repo root): python3 tools/make_svgs.py assets
 """
 import base64
+import struct
 import sys
 from html import escape
 
@@ -130,7 +131,7 @@ def domains():
 
 
 # ---------------------------------------------------------------- duck-log.svg
-def duck_log(duck_jpg):
+def duck_log(duck_png):
     W, H = 830, 120
     msgs = ["Run it again.", "Not yet.", "Fix RTL."]
     tc, hold, te, gap = 0.055, 2.2, 0.018, 0.45
@@ -140,21 +141,19 @@ def duck_log(duck_jpg):
     tag = "[DUCK]"
     x_tag, x_msg = 150, 150 + (len(tag) + 1) * cw
     defs, typed = typed_group("m", sched, total, x_msg, 67, size, LIGHT, tc, te)
-    img = base64.b64encode(open(duck_jpg, "rb").read()).decode()
-    dh = 102
-    dw = dh * 240 / 402
-    defs.append('<radialGradient id="fade" cx="50%" cy="48%" r="62%">'
-                '<stop offset="0.62" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>'
-                f'<mask id="dm"><rect x="40" y="9" width="{fmt(dw)}" height="{dh}" fill="url(#fade)"/></mask>')
-    body = [f'<image x="40" y="9" width="{fmt(dw)}" height="{dh}" mask="url(#dm)" '
-            f'href="data:image/jpeg;base64,{img}"/>',
+    png = open(duck_png, "rb").read()               # the duck cut out with a transparent background
+    pw, ph = struct.unpack(">II", png[16:24])       # PNG IHDR width, height
+    dh = 104
+    dw = dh * pw / ph
+    body = [f'<image x="40" y="{fmt((H - dh) / 2)}" width="{fmt(dw)}" height="{dh}" '
+            f'href="data:image/png;base64,{base64.b64encode(png).decode()}"/>',
             f'<g font-size="{size}">',
             f'<text x="{x_tag}" y="67" fill="{ORANGE}" font-weight="600" '
             f'textLength="{fmt(len(tag) * cw)}" lengthAdjust="spacingAndGlyphs">{tag}</text>']
     body += typed
     body.append(cursor("m", sched, total, x_msg, 67, size, tc, te, ORANGE))
     body.append("</g>")
-    title = ("The grumpy black duck in orange glasses, with its review comments typing out one by one. "
+    title = ("The grumpy black duck in orange glasses holds up a hand while its review comments type out one by one. "
              + " ".join(msgs))
     open(f"{OUT}/duck-log.svg", "w").write(card(W, H, defs, body, title))
     return total
@@ -183,6 +182,6 @@ def wave():
 
 if __name__ == "__main__":
     t1 = domains()
-    t2 = duck_log(f"{OUT}/duck.jpg")
+    t2 = duck_log(f"{OUT}/duck-reviewer.png")
     wave()
     print(f"domains cycle {t1:.1f}s, duck-log cycle {t2:.1f}s")

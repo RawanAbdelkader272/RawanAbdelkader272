@@ -18,7 +18,7 @@ Much of my work is on hardware accelerators for ML models. The questions there a
 
 Every design still has to get past the duck.
 
-<img src="assets/duck-log.svg" width="100%" alt="The grumpy duck reviewing my work, with its comments typing out one by one. Run it again. Not yet. Fix RTL.">
+<img src="assets/duck-log.svg" width="100%" alt="The grumpy duck holds up a hand while it reviews my work, and its comments type out one by one. Run it again. Not yet. Fix RTL.">
 
 I graduate in January 2027. If you work on digital hardware in any field, I'd be glad to connect.
 
