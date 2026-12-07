@@ -8,9 +8,9 @@ I turn algorithms into digital hardware. The RTL has to meet timing, keep up wit
 
 This duck is my design reviewer. It is hard to please, and it rarely signs off on the first try.
 
-<img src="assets/duck-scene.svg" width="100%" alt="Animated scene. The grumpy duck walks across five stations, DSP, Comms, Control, ML and Embedded, takes notes at each one and pins a red flag on it. Under each station a hardware block lights up its SystemVerilog, FPGA and UVM tiles while data packets move between the stations and the hardware.">
+<img src="assets/duck-scene.svg" width="100%" alt="Animated scene. The grumpy duck walks across five stations, DSP, Comms, Control, ML and SoC, takes notes at each one and pins a red flag on it. Under each station a hardware block lights up three parts that domain needs, such as MAC, FIR and FFT for DSP or PE, SRAM and DMA for ML, while data packets move between the stations and the hardware.">
 
-In signal processing, the hardware has to take a new sample every clock. I choose the number formats, track how the word length grows, and decide where to round and saturate. In communications, data arrives at line rate with a fixed latency budget, so the datapath has to stream without waiting. For a controller, a late answer is a wrong answer, so the worst-case latency matters more than the average. In embedded systems, custom logic also shares one bus, one register map and one power budget with a CPU.
+In signal processing, the hardware has to take a new sample every clock. I choose the number formats, track how the word length grows, and decide where to round and saturate. In communications, data arrives at line rate with a fixed latency budget, so the datapath has to stream without waiting. For a controller, a late answer is a wrong answer, so the worst-case latency matters more than the average. In an SoC, custom logic also shares one bus, one register map and one power budget with a CPU.
 
 Each domain sets different numbers. My job is to build a datapath that meets them, and I'm happy to learn a new domain when a hardware problem leads there.
 

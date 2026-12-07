@@ -1,6 +1,6 @@
 """Animated scene for the profile README: the grumpy duck walks across the
 domain stations, stops at each one to take notes, and the hardware layer
-(SystemVerilog RTL / FPGA / UVM) lights up under the station it is reviewing.
+(three blocks that domain needs) lights up under the station it is reviewing.
 
 Pure SVG + SMIL: no scripts, no web fonts, no external requests. The static
 (non-animated) frame shows the duck at the first station.
@@ -17,7 +17,10 @@ GRAY, DIM, LIGHT = "#8b949e", "#4a505b", "#e6edf3"
 ORANGE, RED = "#e1800f", "#c64041"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
 
-STATIONS = ["DSP", "Comms", "Control", "ML", "Embedded"]
+STATIONS = ["DSP", "Comms", "Control", "ML", "SoC"]
+# three hardware blocks each domain needs; they light up while the duck reviews that station
+TILES = {"DSP": ["MAC", "FIR", "FFT"], "Comms": ["FIFO", "CRC", "FEC"], "Control": ["PID", "MPC", "PWM"],
+         "ML": ["PE", "SRAM", "DMA"], "SoC": ["CPU", "AXI", "CSR"]}
 XS = [95, 255, 415, 575, 735]          # station centres
 RAIL_Y = 118                           # the duck walks on this line
 ST_Y, ST_H, ST_W = 126, 60, 132        # stations
@@ -180,7 +183,7 @@ ICONS = {
     "Control": "M -20 8 L -10 8 C -6 -14 -2 -10 2 -6 S 10 -2 20 -4 M -20 -4 L 20 -4",
     "ML": ("M -16 -8 L 0 -10 M -16 -8 L 0 0 M -16 -8 L 0 10 M -16 8 L 0 -10 M -16 8 L 0 0 "
            "M -16 8 L 0 10 M 0 -10 L 16 0 M 0 0 L 16 0 M 0 10 L 16 0"),
-    "Embedded": ("M -10 -10 h 20 v 20 h -20 z M -5 -10 v -5 M 0 -10 v -5 M 5 -10 v -5 M -5 10 v 5 "
+    "SoC": ("M -10 -10 h 20 v 20 h -20 z M -5 -10 v -5 M 0 -10 v -5 M 5 -10 v -5 M -5 10 v 5 "
                  "M 0 10 v 5 M 5 10 v 5 M -10 -5 h -5 M -10 0 h -5 M -10 5 h -5 M 10 -5 h 5 "
                  "M 10 0 h 5 M 10 5 h 5"),
 }
@@ -225,7 +228,7 @@ def hw_block(i):
     _, a, b, *_ = STOPS[i]
     left = x - ST_W / 2
     tiles = []
-    for k, lab in enumerate(["SV", "FPGA", "UVM"]):
+    for k, lab in enumerate(TILES[STATIONS[i]]):
         tx = left + 8 + k * 40
         lit = anim("animate", "opacity", window(a + 0.25 + k * 0.45, b + 0.15, 0.18))
         tiles.append(
@@ -293,9 +296,9 @@ def bus_and_clock():
 
 def scene():
     title = ("Animated scene. A grumpy black duck in orange glasses walks across five stations, DSP, "
-             "Comms, Control, ML and Embedded. It stops at each one to take notes and pins a red flag on it. "
-             "Under each station a hardware block lights up its SystemVerilog, FPGA and UVM tiles, "
-             "with data packets moving between the stations and the hardware.")
+             "Comms, Control, ML and SoC. It stops at each one to take notes and pins a red flag on it. "
+             "Under each station a hardware block lights up three parts that domain needs, such as MAC, FIR "
+             "and FFT for DSP or PE, SRAM and DMA for ML, with data packets moving between the stations and the hardware.")
     defs = f"""<defs>
  <radialGradient id="duckBody" cx="35%" cy="30%" r="75%">
   <stop offset="0" stop-color="#2c3039"/><stop offset=".55" stop-color="#121418"/><stop offset="1" stop-color="#07080a"/>
