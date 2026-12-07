@@ -110,7 +110,7 @@ def domains():
     cw = 0.6 * size
     defs, body = typed_group("d", sched, total, X, 84, size, LIGHT, tc, te)
     body.insert(0, f'<text x="{X}" y="42" font-size="15" fill="{GRAY}">'
-                   f'// sooner or later, every idea has to run on something</text>')
+                   f'// different domains, same questions: datapath, timing, throughput</text>')
     body = [body[0], f'<g font-size="{size}">'] + body[1:]
     body.append(cursor("d", sched, total, X, 84, size, tc, te, ORANGE))
     # "-> hardware" sits in a fixed column; it lights up while a word is complete
