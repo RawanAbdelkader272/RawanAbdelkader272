@@ -28,7 +28,7 @@ Every design still has to get past the duck.
 
 ## Sharing what I learn
 
-Outside my own projects, I share what I learn. I contribute to [ChipRun](https://github.com/abdelrahmanmohamedr/Digital-Design-Tutorial), a slide series on digital IC design with code for each topic, from Verilog basics to timing, power and CDC. I enjoy helping people learn hardware, and my duck is always happy to meet your duck and explain a concept or two.
+Outside my own projects, I share what I learn. I contribute to [ChipRun](https://github.com/abdelrahmanmohamedr/Digital-Design-Tutorial), a slide series on digital hardware  with code for each topic. I enjoy helping people learn hardware, and my duck is always happy to meet your duck and explain a concept or two.
 
 <img src="assets/duck-meet.svg" width="100%" alt="My grumpy duck, standing with its arms crossed, explains concepts to your duck, which sits with a hand on its cheek. Its speech bubble types Let me explain CDC, then STA, metastability and FIFO depth, and your duck's question mark turns into an exclamation mark each time.">
 
