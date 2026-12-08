@@ -41,7 +41,7 @@ Outside my own projects, I share what I learn. I contribute to [ChipRun](https:/
 I graduate in January 2027. If you work on digital hardware in any field, I'd be glad to connect.
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/rawan-abdelkader-28a8092b2"><img src="assets/contact-linkedin.svg" alt="LinkedIn"></a>&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/rawan-abdelkader-28a8092b2?utm_source=share_via&utm_content=profile&utm_medium=member_android"><img src="assets/contact-linkedin.svg" alt="LinkedIn"></a>&nbsp;&nbsp;
   <a href="mailto:rawan.abdelkader2722@gmail.com"><img src="assets/contact-email.svg" alt="Email"></a>
 </p>
 
