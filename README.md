@@ -8,6 +8,8 @@ I turn algorithms into digital hardware. The RTL has to meet timing, keep up wit
 
 This duck is my design reviewer. It is hard to please, and it rarely signs off on the first try.
 
+## What I work on
+
 <img src="assets/duck-scene.svg" width="100%" alt="Animated scene. The grumpy duck walks across five stations, DSP, Comms, Control, ML and SoC, takes notes at each one and pins a red flag on it. Under each station a hardware block lights up three parts that domain needs, such as MAC, FIR and FFT for DSP or PE, SRAM and DMA for ML, while data packets move between the stations and the hardware.">
 
 In the scene above, the duck visits different domains, and each one asks something different of the hardware.
@@ -24,9 +26,13 @@ Every design still has to get past the duck.
 
 <img src="assets/duck-log.svg" width="100%" alt="The grumpy duck holds up a hand while it reviews my work, and its comments type out one by one. Run it again. Not yet. Fix RTL.">
 
+## Sharing what I learn
+
 Outside my own projects, I share what I learn. I contribute to [ChipRun](https://github.com/abdelrahmanmohamedr/Digital-Design-Tutorial), a slide series on digital IC design with code for each topic, from Verilog basics to timing, power and CDC. I enjoy helping people learn hardware, and my duck is always happy to meet your duck and explain a concept or two.
 
 <img src="assets/duck-meet.svg" width="100%" alt="My grumpy duck, standing with its arms crossed, explains concepts to your duck, which sits with a hand on its cheek. Its speech bubble types Let me explain CDC, then STA, metastability and FIFO depth, and your duck's question mark turns into an exclamation mark each time.">
+
+## Let's connect
 
 I graduate in January 2027. If you work on digital hardware in any field, I'd be glad to connect.
 

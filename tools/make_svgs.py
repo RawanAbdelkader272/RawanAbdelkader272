@@ -175,7 +175,7 @@ def png_image(path, x, y_bottom):
 
 def duck_meet(listener_png, explainer_png):
     """My duck (standing, arms crossed) explains concepts to your duck (sitting, hand on cheek)."""
-    W, H, FLOOR, M = 830, 190, 160, 40
+    W, H, FLOOR, M = 830, 172, 160, 40
     concepts = ["CDC.", "STA.", "metastability.", "FIFO depth."]
     tc, hold, te, gap = 0.08, 2.6, 0.02, 0.7
     sched, total = schedule(concepts, tc, hold, te, gap)
@@ -214,9 +214,6 @@ def duck_meet(listener_png, explainer_png):
              f'<text x="{fmt(rx0 + rw / 2)}" y="{fmt(ry0 + 26)}" opacity="1">!{smil("opacity", e_ev, total, "0")}</text></g>')
 
     body = [you, me, bubble, react,
-            f'<g font-size="13" fill="{GRAY}" text-anchor="middle">'
-            f'<text x="{fmt(M + yw / 2)}" y="{FLOOR + 22}">your duck</text>'
-            f'<text x="{fmt(me_x + mw / 2)}" y="{FLOOR + 22}">my duck</text></g>',
             f'<g font-size="{size}">'
             f'<text x="{fmt(bx0 + pad)}" y="{ty}" fill="{LIGHT}" textLength="{fmt(len(prefix) * cw)}" '
             f'lengthAdjust="spacingAndGlyphs">{prefix}</text>'
