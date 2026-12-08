@@ -16,7 +16,7 @@ In the scene above, the duck visits different domains, and each one asks somethi
 
 In signal processing, the hardware has to take a new sample every clock. I choose the number formats, track how the word length grows, and decide where to round and saturate. In communications, data arrives at line rate with a fixed latency budget, so the datapath has to stream without waiting. For a controller, a late answer is a wrong answer, so the worst-case latency matters more than the average. In an SoC, custom logic also shares one bus, one register map and one power budget with a CPU.
 
-## Hardware acceleration
+## I'm also here for acceleration // edit on me with recommendations 
 
 These domains often run into the same problem. When an algorithm runs too slowly or uses too much power on a processor, I build hardware that does the same work faster and with less energy. That is hardware acceleration, and it ties these domains together. I enjoy learning a new domain when a hardware problem leads there.
 
@@ -27,7 +27,7 @@ Much of my work is on hardware accelerators for ML models. I also use ML in my o
 Every design still has to get past the duck. It reads every log and every waveform, and its comments are short.
 
 <img src="assets/duck-log.svg" width="100%" alt="The grumpy duck holds up a hand while it reviews my work, and its comments type out one by one. Run it again. Not yet. Fix RTL.">
-
+until the duck approves // edit on me 
 
 ## Sharing what I learn
 
