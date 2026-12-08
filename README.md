@@ -28,7 +28,6 @@ Every design still has to get past the duck. It reads every log and every wavefo
 
 <img src="assets/duck-log.svg" width="100%" alt="The grumpy duck holds up a hand while it reviews my work, and its comments type out one by one. Run it again. Not yet. Fix RTL.">
 
-So I fix the RTL and run it again, until the duck runs out of comments.
 
 ## Sharing what I learn
 
