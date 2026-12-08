@@ -226,6 +226,37 @@ def duck_meet(listener_png, explainer_png):
     return total
 
 
+# ---------------------------------------------------------------- contact-*.svg
+# the "in" of the LinkedIn mark (Simple Icons, CC0) on a 24 x 24 grid
+LINKEDIN_IN = ("M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667"
+               "H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286z"
+               "M5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063"
+               " 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z")
+CONTACT_ICONS = {
+    "linkedin": f'<rect width="24" height="24" rx="4" fill="{ORANGE}"/><path d="{LINKEDIN_IN}" fill="{BG}"/>',
+    "email": (f'<rect x="1.5" y="4.5" width="21" height="15" rx="2.5" fill="none" stroke="{ORANGE}" stroke-width="2"/>'
+              f'<path d="M3.5 7 L12 13.2 L20.5 7" fill="none" stroke="{ORANGE}" stroke-width="2" '
+              'stroke-linecap="round" stroke-linejoin="round"/>'),
+}
+
+
+def contact_buttons():
+    """One small button per contact link. The README wraps each one in its own <a>, since an SVG
+    shown as an <img> cannot hold a link of its own."""
+    W, H, size, ic, gap = 164, 48, 16, 22, 10
+    cw = 0.6 * size
+    for key, label in (("linkedin", "LinkedIn"), ("email", "Email")):
+        x0 = (W - (ic + gap + len(label) * cw)) / 2
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+               f'role="img" aria-label="{label}"><title>{label}</title>'
+               f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="10" fill="{BG}" stroke="#2f3541"/>'
+               f'<g transform="translate({fmt(x0)} {fmt((H - ic) / 2)}) scale({fmt(ic / 24)})">{CONTACT_ICONS[key]}</g>'
+               f'<text x="{fmt(x0 + ic + gap)}" y="{fmt(H / 2 + 0.35 * size)}" font-family="{MONO}" '
+               f'font-size="{size}" font-weight="600" fill="{LIGHT}" textLength="{fmt(len(label) * cw)}" '
+               f'lengthAdjust="spacingAndGlyphs">{label}</text></svg>\n')
+        open(f"{OUT}/contact-{key}.svg", "w").write(svg)
+
+
 # ---------------------------------------------------------------- wave.svg
 def wave():
     W, H, P, hi, lo = 830, 30, 36, 8, 22
@@ -251,5 +282,6 @@ if __name__ == "__main__":
     t1 = domains()
     t2 = duck_log(f"{OUT}/duck-reviewer.png")
     t3 = duck_meet(f"{OUT}/duck-listener.png", f"{OUT}/duck-explainer.png")
+    contact_buttons()
     wave()
     print(f"domains cycle {t1:.1f}s, duck-log cycle {t2:.1f}s, duck-meet cycle {t3:.1f}s")
