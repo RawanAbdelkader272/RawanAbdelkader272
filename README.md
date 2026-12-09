@@ -17,7 +17,8 @@ I design datapath and pipeline microarchitectures, on-chip memory hierarchies an
 
 When an algorithm is too slow or too power-hungry in software, I move its compute-heavy core into hardware. Much of my work is on hardware accelerators for ML models.
 
-<a href="https://drive.google.com/file/d/1K97ufek57zYXBKZrhl9ae-RHo3HXxREO/view?usp=sharing"><img src="assets/gp-card.svg" width="100%" alt="Graduation project card. My duck wears a graduation cap, next to the Analog Devices logo. HCTA, a unified neural processing unit for edge vision, runs CNN, ViT and hybrid models on FPGA at 109 to 281 images per second. Team of five, mentored by Analog Devices, paper accepted at JAC-ECC 2026. Click to read the paper."></a>
+<a href="https://drive.google.com/file/d/1K97ufek57zYXBKZrhl9ae-RHo3HXxREO/view?usp=sharing"><img src="assets/gp-card.svg" width="100%" alt="Graduation project card. My duck wears a graduation cap, next to the Analog Devices logo. HCTA, a unified neural processing unit for edge vision, runs CNN, ViT and hybrid models on a single
+reconfigurable hardware at 109 to 281 images per second. Team of five, mentored by Analog Devices, paper accepted at JAC-ECC 2026. Click to read the paper."></a>
 
 ### <img src="assets/icons/verify.svg" width="22" height="22" alt=""> Design verification
 
