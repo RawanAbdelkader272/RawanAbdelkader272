@@ -53,7 +53,7 @@ I contribute to [ChipRun](https://github.com/abdelrahmanmohamedr/Digital-Design-
 
 ## Let's connect
 
-I graduate in January 2027. My repositories are pinned below, and I'm always happy to talk hardware.
+Check out my repositories, and feel free to reach out anytime.
 
 <p align="center">
   <a href="https://www.linkedin.com/in/rawan-abdelkader-28a8092b2"><img src="assets/contact-linkedin.svg" alt="LinkedIn"></a>&nbsp;&nbsp;
