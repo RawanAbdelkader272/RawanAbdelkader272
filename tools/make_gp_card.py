@@ -18,7 +18,7 @@ DIM = "#4a505b"
 
 LABEL = "GRADUATION PROJECT · TEAM OF FIVE"
 TITLE = "HCTA: A Unified Neural Processing Unit for Edge Vision"
-LINE = "Runs CNN, ViT and hybrid models on FPGA at 109–281 images/s"
+LINE = "Runs CNN, ViT and hybrid models on single reconfigurable hardware at 109–281 images/s"
 CHIPS = ["Paper accepted at JAC-ECC 2026"]   # the last chip gets an arrow
 LOGO_VIEW = (0, 0, 236.2, 66)   # the mark and wordmark, without the tagline under them
 
@@ -77,7 +77,7 @@ def gp_card(duck_png, logo_svg):
             logo(logo_svg, W - 32, 26, 30, "#d0d7de"),
             text(X0, 50, LABEL, 12, ORANGE, 600),
             text(X0, 82, TITLE, 18, LIGHT, 600),
-            text(X0, 108, LINE, 14, GRAY)]
+            text(X0, 108, LINE, 12.5, GRAY)]
     x = X0
     for i, c in enumerate(CHIPS):
         svg, w = chip(x, 124, c, arrow=(i == len(CHIPS) - 1))
