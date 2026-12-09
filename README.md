@@ -27,7 +27,8 @@ I write class-based SystemVerilog and UVM testbenches with constrained-random st
 
 ### <img src="assets/icons/gpu.svg" width="22" height="22" alt=""> GPU acceleration
 
-I write and profile CUDA kernels for ML workloads such as matrix multiplication, and check every optimization against a reference before I trust the speedup.
+I write and optimize custom CUDA kernels to accelerate compute-bound algorithms, tuning thread parallelism and memory hierarchy usage for peak throughput without compromising accuracy.
+
 ## Sign-off
 
 The duck reads every log before I call a design done.
