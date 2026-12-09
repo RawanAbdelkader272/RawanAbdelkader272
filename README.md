@@ -23,7 +23,7 @@ When an algorithm is too slow or too power-hungry in software, I move its comput
 
 ### <img src="assets/icons/verify.svg" width="22" height="22" alt=""> Design verification
 
-I write class-based SystemVerilog and UVM testbenches with constrained-random stimulus, bit-accurate reference models, SVA and coverage closure, and use cocotb or pyUVM when Python is the faster way in. My accelerators are **HW for ML**, and verification is where I turn it around with **ML for HW**, using LLM agents that draft testbenches and assertions, and ML-guided stimulus that targets coverage holes.
+I write class-based SystemVerilog and UVM testbenches with constrained-random stimulus, bit-accurate reference models, SVA and coverage closure, and use cocotb or pyUVM when Python is the faster way in. My accelerators are **HW for ML**, and verification is where I turn it around with **ML for HW**, using LLM agents that draft testbenches and assertions.
 
 ### <img src="assets/icons/gpu.svg" width="22" height="22" alt=""> GPU acceleration
 
