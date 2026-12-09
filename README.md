@@ -4,8 +4,6 @@
 
 Hi, I'm Rawan, a final-year Electronics and Communications Engineering student at E-JUST (Egypt-Japan University of Science and Technology). I design and verify digital hardware, and most of it comes down to computer architecture, from datapaths and memory hierarchies to SoC integration.
 
-The duck is my rubber duck. It hears about every bug first.
-
 ## What I do
 
 ### <img src="assets/icons/chip.svg" width="22" height="22" alt=""> RTL design
@@ -30,10 +28,11 @@ I write class-based SystemVerilog and UVM testbenches with constrained-random st
 I write and optimize custom CUDA kernels to accelerate compute-bound algorithms, tuning thread parallelism and memory hierarchy usage for peak throughput without compromising accuracy.
 
 ## Sign-off
-
-The duck reads every log before I call a design done.
+This is my rubber duck. It hears about every bug first.
 
 <img src="assets/duck-log.svg" width="100%" alt="The grumpy duck holds up a hand while it reviews my work, and its comments type out one by one. Run it again. Not yet. Fix RTL.">
+
+The duck reads every log before I call a design done.
 
 ## Tech stack
 
