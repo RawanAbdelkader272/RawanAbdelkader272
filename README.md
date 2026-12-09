@@ -11,8 +11,7 @@ The duck is my rubber duck. It hears about every bug first.
 ### <img src="assets/icons/chip.svg" width="22" height="22" alt=""> RTL design
 
 I design datapath and pipeline microarchitectures, on-chip memory hierarchies and SoC integration for signal processing, communications and ML, and write the RTL for both FPGA and ASIC flows. 
-
-/** I have implemented and validated designs on three FPGA families, from Altera Cyclone III to AMD Zynq-7000 and Zynq UltraScale+.*/
+<!-- I have implemented and validated designs on three FPGA families, from Altera Cyclone III to AMD Zynq-7000 and Zynq UltraScale+.-->
 
 <img src="assets/badges/domain-computer-architecture.svg" alt="Computer architecture"> <img src="assets/badges/domain-signal-processing.svg" alt="Signal processing"> <img src="assets/badges/domain-communications.svg" alt="Communications"> <img src="assets/badges/domain-soc-integration.svg" alt="SoC integration">
 
