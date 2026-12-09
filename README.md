@@ -27,6 +27,11 @@ I write class-based SystemVerilog and UVM testbenches with constrained-random st
 ### <img src="assets/icons/gpu.svg" width="22" height="22" alt=""> GPU acceleration
 
 I write and profile CUDA kernels for ML workloads such as matrix multiplication, and check every optimization against a reference before I trust the speedup.
+## Sign-off
+
+The duck reads every log before I call a design done.
+
+<img src="assets/duck-log.svg" width="100%" alt="The grumpy duck holds up a hand while it reviews my work, and its comments type out one by one. Run it again. Not yet. Fix RTL.">
 
 ## Tech stack
 
@@ -37,12 +42,6 @@ I write and profile CUDA kernels for ML workloads such as matrix multiplication,
 | FPGA | <img src="assets/badges/zcu104-zynq-ultrascale.svg" alt="ZCU104 (Zynq UltraScale+)"> <img src="assets/badges/zc702-zynq-7000.svg" alt="ZC702 (Zynq-7000)"> <img src="assets/badges/cyclone-iii.svg" alt="Cyclone III"> |
 | EDA tools | <img src="assets/badges/questasim.svg" alt="QuestaSim"> <img src="assets/badges/amd-vivado.svg" alt="AMD Vivado"> <img src="assets/badges/vitis-hls.svg" alt="Vitis HLS"> <img src="assets/badges/intel-quartus.svg" alt="Intel Quartus"> |
 | Languages and tools | <img src="assets/badges/python.svg" alt="Python"> <img src="assets/badges/c-c.svg" alt="C/C++"> <img src="assets/badges/cuda.svg" alt="CUDA"> <img src="assets/badges/tcl.svg" alt="Tcl"> <img src="assets/badges/matlab.svg" alt="MATLAB"><br><img src="assets/badges/pytorch.svg" alt="PyTorch"> <img src="assets/badges/nsight-compute.svg" alt="Nsight Compute"> <img src="assets/badges/git.svg" alt="Git"> <img src="assets/badges/linux.svg" alt="Linux"> |
-
-## Sign-off
-
-The duck reads every log before I call a design done.
-
-<img src="assets/duck-log.svg" width="100%" alt="The grumpy duck holds up a hand while it reviews my work, and its comments type out one by one. Run it again. Not yet. Fix RTL.">
 
 ## Sharing what I learn
 
